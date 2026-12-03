@@ -37,6 +37,8 @@ Do **not** mass-produce more thin “top 10” posts. Add only first-hand proof 
 
 ### A2. Google Search Console
 1. Verify property for `https://pointzero.com.np/`
+   - **Done (HTML file):** keep `public/googleb7d50a75fd782650.html` in the repo forever (live at `/googleb7d50a75fd782650.html`). Do not delete or Search Console ownership can break.
+   - Optional backup: add HTML tag or DNS verification under Settings → Ownership verification.
 2. Submit `https://pointzero.com.np/sitemap_index.xml`
 3. URL Inspection → Request indexing for:
    - Home, About, AI service, RAG service

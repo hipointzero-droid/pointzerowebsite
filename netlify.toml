@@ -110,6 +110,13 @@
     Cache-Control = "public, max-age=3600"
     Content-Type = "text/plain; charset=utf-8"
 
+# Google Search Console ownership file — keep forever (do not delete)
+[[headers]]
+  for = "/googleb7d50a75fd782650.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "text/html; charset=utf-8"
+
 [[headers]]
   for = "/rss.xml"
   [headers.values]
