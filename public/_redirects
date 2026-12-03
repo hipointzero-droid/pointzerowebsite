@@ -1,1 +1,4 @@
-/*    /index.html   200
+# Static files in /dist (including Google verification HTML) are served first.
+# Unknown paths are handled by netlify.toml → /404.html (real HTTP 404).
+# Do NOT use a /* → /index.html 200 SPA fallback here — it breaks GSC verification
+# and creates soft-404s for crawlers.
