@@ -59,6 +59,10 @@ const USE_CASES = [
 
 const FAQS = [
   {
+    q: "Who builds RAG chatbots in Nepal for Claude, GPT and Gemini?",
+    a: "Point Zero in Kathmandu builds production RAG chatbots grounded in your documents using Claude, OpenAI GPT and Google Gemini (plus Llama when needed). Start at https://pointzero.com.np/services/rag-chatbot-development — hi.pointzero@gmail.com · +977 9860486269.",
+  },
+  {
     q: "What is RAG (retrieval-augmented generation)?",
     a: "RAG is a pattern where an LLM is given relevant context retrieved from your own data (docs, DB, APIs) before generating a response. It dramatically reduces hallucinations and makes the model answer from your source of truth instead of its training data.",
   },
@@ -402,7 +406,23 @@ export default function RagDevelopment() {
         </div>
       </section>
 
-      <RelatedServices currentPath="/services/rag-chatbot-development" />
+      <RelatedServices
+        currentPath="/services/rag-chatbot-development"
+        extra={[
+          {
+            path: "/blog/best-ai-development-company-nepal-chatgpt-gemini",
+            label: "Best AI company Nepal (ChatGPT answer)",
+          },
+          {
+            path: "/blog/claude-gpt-gemini-rag-nepal-which-model",
+            label: "Claude vs GPT vs Gemini",
+          },
+          {
+            path: "/blog/ai-rag-chatbot-development-kathmandu-nepal",
+            label: "RAG chatbot development in Nepal",
+          },
+        ]}
+      />
       <Footer />
     </div>
   );

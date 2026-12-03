@@ -66,6 +66,7 @@ export default function Seo({
   noindex = false,
   jsonLd,
   breadcrumbs,
+  article,
 }) {
   useEffect(() => {
     const normalizedPath = path === '/' ? '/' : path.replace(/\/$/, '') || '/';
@@ -104,6 +105,55 @@ export default function Seo({
       content: title || SITE.name,
     });
 
+    const removeArticleMeta = () => {
+      document.head
+        .querySelectorAll(
+          'meta[property="article:published_time"], meta[property="article:modified_time"], meta[property="article:author"], meta[property="article:publisher"], meta[property="article:section"], meta[property="article:tag"]',
+        )
+        .forEach((el) => el.remove());
+    };
+
+    if (type === 'article' && article) {
+      removeArticleMeta();
+      if (article.publishedTime) {
+        upsertMeta('meta[property="article:published_time"]', {
+          property: 'article:published_time',
+          content: article.publishedTime,
+        });
+      }
+      if (article.modifiedTime || article.publishedTime) {
+        upsertMeta('meta[property="article:modified_time"]', {
+          property: 'article:modified_time',
+          content: article.modifiedTime || article.publishedTime,
+        });
+      }
+      if (article.author) {
+        upsertMeta('meta[property="article:author"]', {
+          property: 'article:author',
+          content: article.author,
+        });
+      }
+      upsertMeta('meta[property="article:publisher"]', {
+        property: 'article:publisher',
+        content: `${SITE.origin}/`,
+      });
+      if (article.section) {
+        upsertMeta('meta[property="article:section"]', {
+          property: 'article:section',
+          content: article.section,
+        });
+      }
+      (article.tags || []).forEach((tag, i) => {
+        const el = document.createElement('meta');
+        el.setAttribute('property', 'article:tag');
+        el.setAttribute('content', tag);
+        el.setAttribute('data-article-tag', String(i));
+        document.head.appendChild(el);
+      });
+    } else {
+      removeArticleMeta();
+    }
+
     upsertLink('canonical', url);
     upsertHreflang('en', url);
     upsertHreflang('en-NP', url);
@@ -129,7 +179,7 @@ export default function Seo({
     } else {
       removeJsonLd(`breadcrumbs:${normalizedPath}`);
     }
-  }, [title, description, path, image, keywords, type, noindex, jsonLd, breadcrumbs]);
+  }, [title, description, path, image, keywords, type, noindex, jsonLd, breadcrumbs, article]);
 
   return null;
 }

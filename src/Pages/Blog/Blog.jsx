@@ -36,6 +36,16 @@ export function slugToCategory(slug, allCategories) {
   return allCategories.find((c) => categoryToSlug(c) === norm) || "All";
 }
 
+const SITE_ORIGIN = "https://pointzero.com.np";
+
+/** Resolve Vite asset URLs, public paths, or absolute URLs to a shareable absolute image. */
+export function toAbsoluteImage(image) {
+  if (!image || typeof image !== "string") return `${SITE_ORIGIN}/og-image.png`;
+  if (/^https?:\/\//i.test(image)) return image;
+  if (image.startsWith("/")) return `${SITE_ORIGIN}${image}`;
+  return `${SITE_ORIGIN}/${image}`;
+}
+
 export default function Blog() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { slug: routeSlug, category: routeCategory } = useParams();
@@ -166,8 +176,7 @@ export default function Blog() {
           .slice(0, 5000)
       : undefined;
 
-    const postJsonLd = {
-      "@context": "https://schema.org",
+    const blogPostingLd = {
       "@type": "BlogPosting",
       "@id": `${postUrl}#post`,
       mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
@@ -183,11 +192,7 @@ export default function Blog() {
       articleSection: activePost.category,
       articleBody,
       timeRequired: activePost.readTime,
-      image: activePost.image
-        ? [
-            `https://pointzero.com.np${typeof activePost.image === "string" ? activePost.image : ""}`,
-          ]
-        : ["https://pointzero.com.np/og-image.png"],
+      image: [toAbsoluteImage(activePost.ogImage || activePost.image)],
       author: {
         "@type": "Organization",
         name: activePost.author || "Point Zero",
@@ -204,6 +209,30 @@ export default function Blog() {
       },
     };
 
+    const faqItems = Array.isArray(activePost.faqs) ? activePost.faqs : [];
+    const postJsonLd =
+      faqItems.length > 0
+        ? {
+            "@context": "https://schema.org",
+            "@graph": [
+              blogPostingLd,
+              {
+                "@type": "FAQPage",
+                "@id": `${postUrl}#faq`,
+                mainEntity: faqItems.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
+              },
+            ],
+          }
+        : { "@context": "https://schema.org", ...blogPostingLd };
+
+    const postShareImage = toAbsoluteImage(
+      activePost.ogImage || activePost.image,
+    );
+
     return (
       <div className="bg-black min-h-screen">
         <Seo
@@ -215,13 +244,20 @@ export default function Blog() {
               : undefined
           }
           path={`/blog/${activePost.slug}`}
-          image="https://pointzero.com.np/og/blog.png"
+          image={postShareImage}
           breadcrumbs={[
             { name: "Home", path: "/" },
             { name: "Blog", path: "/blog" },
             { name: activePost.title, path: `/blog/${activePost.slug}` },
           ]}
           type="article"
+          article={{
+            publishedTime: activePost.date,
+            modifiedTime: activePost.date,
+            author: activePost.author || "Point Zero",
+            section: activePost.category,
+            tags: Array.isArray(activePost.tags) ? activePost.tags : [],
+          }}
           jsonLd={postJsonLd}
         />
         <Navbar />
@@ -481,6 +517,35 @@ export default function Blog() {
                     })}
                   </div>
 
+                  {faqItems.length > 0 && (
+                    <section
+                      aria-labelledby="post-faq-heading"
+                      className="mt-12 space-y-4"
+                    >
+                      <h2
+                        id="post-faq-heading"
+                        className="text-2xl font-bold text-white"
+                      >
+                        Frequently asked questions
+                      </h2>
+                      <div className="space-y-3">
+                        {faqItems.map((f) => (
+                          <details
+                            key={f.q}
+                            className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 open:border-brand/30"
+                          >
+                            <summary className="cursor-pointer list-none text-base font-medium text-white marker:content-none">
+                              {f.q}
+                            </summary>
+                            <p className="mt-3 text-neutral-400 leading-relaxed text-sm sm:text-base">
+                              {f.a}
+                            </p>
+                          </details>
+                        ))}
+                      </div>
+                    </section>
+                  )}
+
                   {/* Tags */}
                   <div className="mt-12 pt-8 border-t border-white/10">
                     <div className="flex flex-wrap gap-2">
@@ -495,21 +560,67 @@ export default function Blog() {
                     </div>
                   </div>
 
+                  {(() => {
+                    const related = (activePost.relatedSlugs || [])
+                      .map((s) => blogPosts.find((p) => p.slug === s))
+                      .filter(Boolean);
+                    if (!related.length) return null;
+                    return (
+                      <nav
+                        aria-labelledby="related-guides-heading"
+                        className="mt-12 p-5 bg-white/[0.03] border border-white/10 rounded-2xl"
+                      >
+                        <h2
+                          id="related-guides-heading"
+                          className="text-sm font-medium text-white"
+                        >
+                          Related Kathmandu guides
+                        </h2>
+                        <ul className="mt-3 space-y-2">
+                          {related.map((p) => (
+                            <li key={p.slug}>
+                              <Link
+                                to={`/blog/${p.slug}`}
+                                className="text-sm text-neutral-300 underline-offset-4 hover:text-brand hover:underline"
+                              >
+                                {p.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </nav>
+                    );
+                  })()}
+
                   <div className="mt-8 p-5 bg-white/[0.03] border border-white/10 rounded-2xl">
                     <p className="text-sm font-medium text-white">
                       Work with Point Zero
                     </p>
                     <p className="mt-1 text-sm text-neutral-400">
-                      Related services for founders and product teams.
+                      Related services for founders and product teams in Nepal.
                     </p>
                     <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-                      {[
-                        { to: "/services/ai-development-nepal", label: "AI Development" },
-                        { to: "/services/rag-chatbot-development", label: "RAG Chatbots" },
-                        { to: "/services/web-development-nepal", label: "Web Development" },
-                        { to: "/services/mobile-app-development-nepal", label: "Mobile Apps" },
-                        { to: "/contact", label: "Contact" },
-                      ].map((item) => (
+                      {(
+                        activePost.serviceLinks || [
+                          {
+                            to: "/services/ai-development-nepal",
+                            label: "AI Development",
+                          },
+                          {
+                            to: "/services/rag-chatbot-development",
+                            label: "RAG Chatbots",
+                          },
+                          {
+                            to: "/services/web-development-nepal",
+                            label: "Web Development",
+                          },
+                          {
+                            to: "/services/mobile-app-development-nepal",
+                            label: "Mobile Apps",
+                          },
+                          { to: "/contact", label: "Contact" },
+                        ]
+                      ).map((item) => (
                         <li key={item.to}>
                           <Link
                             to={item.to}
@@ -522,11 +633,11 @@ export default function Blog() {
                     </ul>
                   </div>
 
-                  {/* Post navigation */}
+                  {/* Post navigation — crawlable Links for SEO */}
                   <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {prevPost && (
-                      <button
-                        onClick={() => handlePostClick(prevPost.id)}
+                      <Link
+                        to={`/blog/${prevPost.slug}`}
                         className="group text-left p-6 bg-white/[0.03] border border-white/10 rounded-2xl hover:border-brand/30 hover:bg-white/[0.05] transition-all duration-300"
                       >
                         <span className="text-xs text-neutral-500 uppercase tracking-wider flex items-center gap-1">
@@ -535,11 +646,11 @@ export default function Blog() {
                         <h4 className="mt-2 text-sm font-semibold text-neutral-300 group-hover:text-white transition-colors line-clamp-2">
                           {prevPost.title}
                         </h4>
-                      </button>
+                      </Link>
                     )}
                     {nextPost && (
-                      <button
-                        onClick={() => handlePostClick(nextPost.id)}
+                      <Link
+                        to={`/blog/${nextPost.slug}`}
                         className="group text-right p-6 bg-white/[0.03] border border-white/10 rounded-2xl hover:border-brand/30 hover:bg-white/[0.05] transition-all duration-300 sm:ml-auto"
                       >
                         <span className="text-xs text-neutral-500 uppercase tracking-wider flex items-center gap-1 justify-end">
@@ -548,7 +659,7 @@ export default function Blog() {
                         <h4 className="mt-2 text-sm font-semibold text-neutral-300 group-hover:text-white transition-colors line-clamp-2">
                           {nextPost.title}
                         </h4>
-                      </button>
+                      </Link>
                     )}
                   </div>
                 </article>
@@ -571,10 +682,10 @@ export default function Blog() {
     : "/blog";
   const seoTitle = onCategoryRoute
     ? `${activeCategory} Articles | Point Zero Blog`
-    : "Engineering Blog | AI, RAG, Web & Mobile | Point Zero";
+    : "Engineering Blog | AI, Apps & Design Kathmandu | Point Zero";
   const seoDescription = onCategoryRoute
     ? `${activeCategory} articles from Point Zero — practical engineering notes on AI, software and product delivery from Kathmandu, Nepal.`
-    : "Practical engineering articles on AI agents, RAG architecture, Flutter, React, Django and software delivery from the Point Zero team.";
+    : "Case studies and Kathmandu guides on app development, Nepal digital projects, UI/UX design, AI, Flutter and software delivery from Point Zero.";
   const breadcrumbs = onCategoryRoute
     ? [
         { name: "Home", path: "/" },
@@ -591,7 +702,7 @@ export default function Blog() {
       <Seo
         title={seoTitle}
         description={seoDescription}
-        keywords="AI blog Nepal, RAG tutorials, LLM engineering blog, web development blog Nepal, software engineering insights, Point Zero blog"
+        keywords="app developers Kathmandu, UI UX design Kathmandu, digital projects Nepal, AI blog Nepal, Flutter Nepal, software engineering Kathmandu, Point Zero blog"
         path={categoryPath}
         image="https://pointzero.com.np/og/blog.png"
         noindex={onCategoryRoute}

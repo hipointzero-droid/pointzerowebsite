@@ -417,7 +417,19 @@ export default function UiUxDesign() {
         </div>
       </section>
 
-      <RelatedServices currentPath="/services/ui-ux-design-nepal" />
+      <RelatedServices
+        currentPath="/services/ui-ux-design-nepal"
+        extra={[
+          {
+            path: "/blog/top-ui-ux-design-kathmandu-nepal-product-design",
+            label: "UI/UX design in Kathmandu guide",
+          },
+          {
+            path: "/blog/how-to-choose-software-company-nepal",
+            label: "How to choose a software company",
+          },
+        ]}
+      />
       <Footer />
     </div>
   );

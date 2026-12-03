@@ -475,7 +475,19 @@ export default function MvpDevelopment() {
         </div>
       </section>
 
-      <RelatedServices currentPath="/services/mvp-development" />
+      <RelatedServices
+        currentPath="/services/mvp-development"
+        extra={[
+          {
+            path: "/blog/mobile-app-development-cost-nepal-2026",
+            label: "MVP & app cost guide Nepal",
+          },
+          {
+            path: "/blog/hire-flutter-developers-kathmandu-nepal",
+            label: "Hire Flutter for your MVP",
+          },
+        ]}
+      />
       <Footer />
     </div>
   );

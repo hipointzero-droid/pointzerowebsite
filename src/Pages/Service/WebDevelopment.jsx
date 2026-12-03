@@ -468,7 +468,27 @@ export default function WebDevelopment() {
         </div>
       </section>
 
-      <RelatedServices currentPath="/services/web-development-nepal" />
+      <RelatedServices
+        currentPath="/services/web-development-nepal"
+        extra={[
+          {
+            path: "/blog/website-development-cost-kathmandu-nepal",
+            label: "Website development cost Kathmandu",
+          },
+          {
+            path: "/blog/ecommerce-website-development-nepal-kathmandu",
+            label: "Ecommerce development Nepal",
+          },
+          {
+            path: "/blog/esewa-khalti-fonepay-payment-integration-apps-nepal",
+            label: "Nepal payment gateway integration",
+          },
+          {
+            path: "/blog/wellnepa-coaching-marketplace-case-study-nepal",
+            label: "WellNepa marketplace case study",
+          },
+        ]}
+      />
       <Footer />
     </div>
   );

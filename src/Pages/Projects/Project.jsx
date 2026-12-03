@@ -95,7 +95,7 @@ export default function Project() {
       id: -1,
       image: wellnepa,
       title: "WellNepa.com",
-      subtitle: "Nepal's #1 Verified Coaching Marketplace",
+      subtitle: "Verified Coaching Marketplace for Nepal",
       description:
         "A modern coaching marketplace for fitness, nutrition and mental wellness—book verified 1-on-1 sessions with trusted coaches in Nepal.",
       technologies: ["React", "Tailwind CSS", "Node.js"],
@@ -113,7 +113,7 @@ export default function Project() {
         "Premier destination for quality goods in Nepal with seamless shopping experience.",
       technologies: ["React", "Django", "PostgreSQL"],
       gradient: "from-orange-500 to-red-600",
-      link: "#",
+      link: "https://rozai.com.np",
     },
     {
       id: 2,
@@ -124,7 +124,7 @@ export default function Project() {
         "Platform for creators to share their art and connect with audiences worldwide.",
       technologies: ["React", "Node.js", "MongoDB"],
       gradient: "from-brand/30 to-white/10",
-      link: "#",
+      link: "/blog/building-neptunes-music-streaming-platform-nepal",
     },
     {
       id: 3,
@@ -135,7 +135,7 @@ export default function Project() {
         "Resources for individuals working abroad to thrive and succeed.",
       technologies: ["Next.js", "Tailwind", "Flutter"],
       gradient: "from-brand/40 to-brand/10",
-      link: "#",
+      link: "https://bidesh.online",
     },
     {
       id: 4,
@@ -145,7 +145,7 @@ export default function Project() {
       description: "GI wire production plant with skilled technical expertise.",
       technologies: ["React", "Django", "AWS"],
       gradient: "from-green-500 to-emerald-600",
-      link: "#",
+      link: "https://gigabion.com",
     },
     {
       id: 6,
@@ -155,7 +155,7 @@ export default function Project() {
       description: "Celebrating the joy of happy smiles since 2016.",
       technologies: ["Next.js", "Tailwind", "Strapi"],
       gradient: "from-brand/30 to-brand/10",
-      link: "#",
+      link: "https://nepaldentalhome.com.np",
     },
     {
       id: 7,
@@ -165,7 +165,7 @@ export default function Project() {
       description: "Revolutionizing how people connect and interact online.",
       technologies: ["Next.js", "Socket.io", "Redis"],
       gradient: "from-brand/30 to-white/10",
-      link: "#",
+      link: "/blog/chatmandu-building-realtime-chat-with-websockets-nextjs",
     },
     {
       id: 8,
@@ -175,7 +175,7 @@ export default function Project() {
       description: "Electronic passes for travel, permits, and permissions.",
       technologies: ["React", "Django", "PostgreSQL"],
       gradient: "from-amber-500 to-orange-600",
-      link: "#",
+      link: "https://epass.com.np",
     },
     {
       id: 9,
@@ -186,7 +186,7 @@ export default function Project() {
         "Effective learning tools for mastering MCQs across subjects.",
       technologies: ["React", "Django", "ML"],
       gradient: "from-brand/30 to-white/10",
-      link: "#",
+      link: "/blog/ubt-topik-mcq-engine-machine-learning-education",
     },
   ];
 

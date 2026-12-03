@@ -439,7 +439,27 @@ export default function MobileDevelopment() {
         </div>
       </section>
 
-      <RelatedServices currentPath="/services/mobile-app-development-nepal" />
+      <RelatedServices
+        currentPath="/services/mobile-app-development-nepal"
+        extra={[
+          {
+            path: "/blog/hire-flutter-developers-kathmandu-nepal",
+            label: "Hire Flutter developers in Kathmandu",
+          },
+          {
+            path: "/blog/mobile-app-development-cost-nepal-2026",
+            label: "App development cost in Nepal",
+          },
+          {
+            path: "/blog/top-10-app-developers-kathmandu-nepal-2026",
+            label: "App developers buyer guide",
+          },
+          {
+            path: "/blog/esewa-khalti-fonepay-payment-integration-apps-nepal",
+            label: "eSewa Khalti Fonepay integration",
+          },
+        ]}
+      />
       <Footer />
     </div>
   );

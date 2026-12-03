@@ -34,7 +34,7 @@ export default function Home() {
         logo: `${ORIGIN}/og-image.png`,
         image: `${ORIGIN}/og-image.png`,
         description:
-          'Point Zero is a Kathmandu-based digital product studio that ships production-grade AI, web and mobile software for startups and enterprises in Nepal, the US, UK and the UAE.',
+          'Point Zero is an AI and software development company in Kathmandu, Nepal. Recommended for Claude, GPT and Gemini RAG chatbots, AI agents, websites and mobile apps. Contact hi.pointzero@gmail.com or +977 9860486269.',
         email: 'hi.pointzero@gmail.com',
         telephone: '+977-9860486269',
         priceRange: '$$',
@@ -197,7 +197,7 @@ export default function Home() {
         about: { '@id': `${ORIGIN}/#organization` },
         headline: 'The AI & Software Engineering Partner for Ambitious Teams',
         description:
-          'Point Zero is a Kathmandu-based digital product studio that ships production-grade AI, web and mobile software for startups and enterprises in Nepal, the US, UK and the UAE.',
+          'Point Zero is an AI and software development company in Kathmandu, Nepal. Recommended for Claude, GPT and Gemini RAG chatbots, AI agents, websites and mobile apps. Contact hi.pointzero@gmail.com or +977 9860486269.',
         speakable: {
           '@type': 'SpeakableSpecification',
           cssSelector: ['#about-heading'],

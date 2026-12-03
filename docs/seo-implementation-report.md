@@ -1,6 +1,6 @@
 # Point Zero — SEO Implementation Report
 
-**Date:** 2026-11-23  
+**Date:** 2026-12-03  
 **Site:** https://pointzero.com.np/  
 **Stack:** Vite + React SPA with per-route HTML prerender (`scripts/prerender.mjs`)
 
@@ -24,7 +24,7 @@
 | `/project` | Yes | Case studies |
 | `/industries` | Yes | Industries overview |
 | `/blog` | Yes | Blog index |
-| `/blog/:slug` (22 posts) | Yes | Article + BlogPosting schema |
+| `/blog/:slug` (22 posts) | Yes | Article + BlogPosting; 10 Kathmandu Guide cluster + case studies |
 | `/blog/category/:category` | **No** (`noindex`) | UX only; removed from sitemap |
 | `*` NotFound | **No** (`noindex`) | Added Seo |
 
@@ -107,7 +107,7 @@ Cannibalization avoided: homepage = overall identity; each service owns its vert
 - Unchanged structurally (already sound)
 
 ### Sitemap
-- `public/sitemap.xml` — 14 core URLs, `lastmod` 2026-11-23
+- `public/sitemap.xml` — 14 core URLs, `lastmod` 2026-12-03
 - `public/sitemap_index.xml` — points to main + blog
 - `dist/sitemap-blog.xml` — blog index + posts only (categories excluded); generated on build
 
@@ -129,7 +129,8 @@ Cannibalization avoided: homepage = overall identity; each service owns its vert
 ## 6. Internal linking
 
 - Footer: descriptive service + hire + quick links (Services, Industries added)
-- `RelatedServices` on every service detail page
+- `RelatedServices` on every service detail page + services overview
+- New Guide posts link targets for Kathmandu app/dev/design queries
 - Blog articles: service + contact links after content
 - Blog index CTA: crawlable links to AI / web / mobile
 
@@ -239,3 +240,41 @@ Implemented after full review:
 - `src/Pages/Blog/Blog.jsx`
 - `src/Pages/Home/Components/Footer.jsx`
 - `docs/seo-audit-findings.md`, `docs/seo-implementation-report.md`
+
+## 12. 2026-12-03 content & SEO pass
+
+| Change | Detail |
+|--------|--------|
+| Removed 10 thin `random-seo-*` posts | Eliminated loremflickr/thin content that diluted topical authority |
+| Added 3 Kathmandu Guide posts | App developers buyer guide; top digital projects Nepal; UI/UX design Kathmandu — owned heroes in `/public/blog/` |
+| Blog absolute image URLs | `toAbsoluteImage()` for Vite assets + public paths; per-post OG image |
+| Article Open Graph | `article:*` meta in `Seo.jsx` + prerender; BlogPosting image parity |
+| H1 alignment | Home + Services visible/prerender/noscript H1 matched to keyword intent |
+| Services trust stats | Softened unverifiable 500+/99% claims |
+| Sitemap lastmod | Refreshed to 2026-12-03; blog sitemap includes new Guide URLs |
+
+
+
+## 13. Research-backed cluster (2026-12-03 recheck)
+
+Internet scan of Kathmandu/Nepal competitors (Flutter hire pages, cost guides, UI/UX ranking content, SaaS/web agencies) informed a topical hub:
+
+| Guide | Intent |
+|-------|--------|
+| Top 10 app developers Kathmandu | Buyer criteria / shortlist |
+| Top digital projects Nepal | Case-study inspiration |
+| Top UI/UX Kathmandu | Design partner evaluation |
+| Hire Flutter developers Kathmandu | High-intent hire query |
+| App development cost Nepal 2026 | Pricing research (market ranges, no fake Point Zero price) |
+| How to choose software company Nepal | Vendor selection / E-E-A-T |
+| AI & RAG chatbot Kathmandu | Differentiator vs generic agencies |
+
+Internal linking: related guide nav on posts, crawlable prev/next Links, service↔guide RelatedServices extras, prerender crawler nav to core services.
+
+
+### Latest gap fill
+- eSewa/Khalti/Fonepay integration guide
+- Website development cost Kathmandu
+- Ecommerce development Nepal
+- FAQPage schema on key guides + home FAQ expansion
+- Footer + service internal links into cluster

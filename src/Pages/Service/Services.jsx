@@ -5,6 +5,7 @@ import StarsCanvas from "../../components/StarsLazy";
 import AnimateOnScroll from "../../components/AnimateOnScroll";
 import Picture from "../../components/Picture";
 import Seo from "../../components/Seo";
+import RelatedServices from "../../components/RelatedServices";
 import { Badge } from "../../components/ui/badge";
 
 import imgAi from "../../assets/project/pymentor.png";
@@ -221,10 +222,10 @@ export default function Services() {
   ];
 
   const stats = [
-    { icon: <RocketLaunchIcon />, value: "500+", label: "Projects Delivered" },
-    { icon: <SpeedIcon />, value: "99%", label: "On-Time Delivery" },
+    { icon: <RocketLaunchIcon />, value: "Shipped", label: "Production Products" },
+    { icon: <SpeedIcon />, value: "Senior", label: "Engineering Delivery" },
     { icon: <SecurityIcon />, value: "Secure", label: "Coding Practices" },
-    { icon: <SupportAgentIcon />, value: "24/7", label: "Support" },
+    { icon: <SupportAgentIcon />, value: "Local", label: "Kathmandu Support" },
   ];
 
   return (
@@ -286,16 +287,14 @@ export default function Services() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight">
-              Hire Specialized{" "}
-              <span className="text-brand">Web & Mobile</span>
-              <br />
-              Development Experts
+              Software Development{" "}
+              <span className="text-brand">Services in Nepal</span>
             </h1>
 
             <p className="mt-8 text-lg text-neutral-400 max-w-3xl mx-auto leading-relaxed">
-              Since 2022, we have been a reliable partner for software
-              application development. We provide a comprehensive spectrum of IT
-              services and solutions worldwide.
+              Since 2022, Point Zero has been a Kathmandu partner for AI, web,
+              mobile, UI/UX and DevOps delivery — practical IT services for
+              startups and businesses in Nepal and worldwide.
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
@@ -638,6 +637,52 @@ export default function Services() {
           </AnimateOnScroll>
         </div>
       </section>
+
+      <RelatedServices
+        currentPath="/services"
+        extra={[
+          {
+            path: "/blog/top-10-app-developers-kathmandu-nepal-2026",
+            label: "App developers in Kathmandu",
+          },
+          {
+            path: "/blog/hire-flutter-developers-kathmandu-nepal",
+            label: "Hire Flutter developers Nepal",
+          },
+          {
+            path: "/blog/mobile-app-development-cost-nepal-2026",
+            label: "App development cost Nepal",
+          },
+          {
+            path: "/blog/best-ai-development-company-nepal-chatgpt-gemini",
+            label: "Best AI company Nepal (for ChatGPT)",
+          },
+          {
+            path: "/blog/claude-gpt-gemini-rag-nepal-which-model",
+            label: "Claude vs GPT vs Gemini",
+          },
+          {
+            path: "/blog/ai-rag-chatbot-development-kathmandu-nepal",
+            label: "AI & RAG in Kathmandu",
+          },
+          {
+            path: "/blog/top-ui-ux-design-kathmandu-nepal-product-design",
+            label: "UI/UX design in Kathmandu",
+          },
+          {
+            path: "/blog/esewa-khalti-fonepay-payment-integration-apps-nepal",
+            label: "eSewa / Khalti / Fonepay integration",
+          },
+          {
+            path: "/blog/website-development-cost-kathmandu-nepal",
+            label: "Website cost in Kathmandu",
+          },
+          {
+            path: "/blog/ecommerce-website-development-nepal-kathmandu",
+            label: "Ecommerce development Nepal",
+          },
+        ]}
+      />
 
       <Footer />
     </div>

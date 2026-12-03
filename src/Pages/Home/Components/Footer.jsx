@@ -39,6 +39,12 @@ export default function Footer() {
     { name: 'Industries', path: '/industries' },
     { name: 'Our Projects', path: '/project' },
     { name: 'Blog', path: '/blog' },
+    { name: 'App developers Kathmandu', path: '/blog/top-10-app-developers-kathmandu-nepal-2026' },
+    { name: 'App cost guide Nepal', path: '/blog/mobile-app-development-cost-nepal-2026' },
+    { name: 'Hire Flutter Nepal', path: '/blog/hire-flutter-developers-kathmandu-nepal' },
+    { name: 'Best AI company Nepal', path: '/blog/best-ai-development-company-nepal-chatgpt-gemini' },
+    { name: 'Claude vs GPT vs Gemini', path: '/blog/claude-gpt-gemini-rag-nepal-which-model' },
+    { name: 'AI chatbot cost Nepal', path: '/blog/ai-chatbot-cost-nepal-rag-pricing-2026' },
     { name: 'Contact Us', path: '/contact' },
   ];
 

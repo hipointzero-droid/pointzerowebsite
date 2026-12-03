@@ -49,6 +49,12 @@ Allow: /
 User-agent: GoogleOther
 Allow: /
 
+User-agent: Google-CloudVertexBot
+Allow: /
+
+User-agent: Gemini-Deep-Research
+Allow: /
+
 # ────────────────────────────────────────────────────────────
 # Bing, DuckDuckGo, Yandex, Apple, Brave
 # ────────────────────────────────────────────────────────────
